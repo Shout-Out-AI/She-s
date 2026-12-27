@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo Especial · Borahae Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090414;
+      --purple: #9b59b6;
+      --lilac: #d8b4fe;
+      --sunset: #ff7e5f;
+      --gold: #fbbf24;
+      --card-bg: rgba(20, 10, 38, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-dark);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.45) saturate(1.25);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(155,89,182,0.22) 0%, rgba(9,4,20,0.88) 78%);
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(216,180,254,0.45);
+      background: rgba(155,89,182,0.2);
+      color: var(--lilac);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-bear {
+      width: 140px;
+      height: auto;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 22px rgba(216,180,254,0.55));
+      animation: floatY 3.6s ease-in-out infinite;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(120deg, #fff 0%, #d8b4fe 50%, #ff7e5f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      padding: 0 16px;
+    }
+
+    .btn-primary {
+      margin-top: 22px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9b59b6, #6d28d9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(155,89,182,0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 38px rgba(216,180,254,0.85);
+    }
+
+    /* MANHWA PANELS */
+    .webtoon {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 18px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .panel {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid rgba(216,180,254,0.28);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ep-tag {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 4;
+      background: rgba(9,4,20,0.82);
+      border: 1px solid rgba(216,180,254,0.5);
+      color: var(--lilac);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .img-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #140826;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ken-burns img {
+      animation: kenBurns 16s ease-in-out infinite alternate;
+    }
+
+    .holo-card {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+    .holo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,0.22) 48%, rgba(216,180,254,0.28) 54%, transparent 72%);
+      background-size: 250% 250%;
+      animation: shimmer 5s linear infinite;
+      pointer-events: none;
+    }
+
+    .pulse-glow {
+      animation: borderPulse 3.8s ease-in-out infinite;
+    }
+
+    .speech {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      max-width: 240px;
+      background: #fff;
+      color: #1e1036;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    /* ENDING */
+    .ending {
+      text-align: center;
+      padding: 50px 20px;
+      border: 1px dashed rgba(216,180,254,0.4);
+      border-radius: 20px;
+      background: rgba(20,10,38,0.65);
+    }
+    .ending h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      color: var(--lilac);
+      margin-bottom: 18px;
+    }
+    .ending-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(216,180,254,0.55);
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-outline:hover { background: rgba(155,89,182,0.28); }
+
+    /* FLOATING STICKER */
+    .floating-sticker {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 78px;
+      cursor: pointer;
+      z-index: 20;
+      filter: drop-shadow(0 6px 18px rgba(155,89,182,0.7));
+      animation: floatY 3s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .floating-sticker:hover { transform: scale(1.12); }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 30;
+      animation: popUp 1.3s ease-out forwards;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.12); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 200%; }
+    }
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(155,89,182,0.35); border-color: rgba(216,180,254,0.3); }
+      50% { box-shadow: 0 0 42px rgba(216,180,254,0.75); border-color: rgba(216,180,254,0.78); }
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(var(--tx), -120px) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header class="hero">
+    <video autoplay loop muted playsinline>
+      <source src="assets/fondo-portada.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <span class="badge">CAPÍTULO ESPECIAL · EDICIÓN ÚNICA</span>
+    <img src="assets/osito.gif" alt="Osito" class="hero-bear" />
+    <h1>BORAHÆ</h1>
+    <button class="btn-primary" onclick="document.getElementById('ep1').scrollIntoView({behavior:'smooth'})">
+      Iniciar lectura
+    </button>
+  </header>
+
+  <main class="webtoon">
+    <section class="panel" id="ep1">
+      <span class="ep-tag">EP. 01</span>
+      <div class="img-frame ken-burns">
+        <img src="assets/bts-manhwa.jpg" alt="BTS estilo manhwa" />
+      </div>
+      <div class="speech">Capítulo 01 💜</div>
+    </section>
+
+    <section class="panel holo-card" id="ep2">
+      <span class="ep-tag">EP. 02</span>
+      <div class="img-frame">
+        <img src="assets/bts-escenario.jpg" alt="BTS We purple you" />
+      </div>
+    </section>
+
+    <section class="panel pulse-glow" id="ep3">
+      <span class="ep-tag">EP. 03</span>
+      <div class="img-frame ken-burns">
+        <img src="assets/bts-chibi.jpg" alt="BTS Chibi" />
+      </div>
+    </section>
+
+    <section class="panel" id="ep4">
+      <span class="ep-tag">EP. 04</span>
+      <div class="img-frame">
+        <img src="assets/bts-borahae.jpg" alt="BTS Borahae" />
+      </div>
+    </section>
+
+    <section class="panel ending">
+      <h2>Continuará...</h2>
+      <div class="ending-actions">
+        <button class="btn-outline" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver arriba</button>
+        <button class="btn-primary" style="margin-top:0" onclick="heartRain()">Lluvia 💜</button>
+      </div>
+    </section>
+  </main>
+
+  <img src="assets/osito.gif" alt="Osito interactivo" class="floating-sticker" onclick="burstHearts(event)" />
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.panel').forEach(p => observer.observe(p));
+
+    // 3D tilt on EP. 02
+    const holo = document.getElementById('ep2');
+    holo.addEventListener('mousemove', (e) => {
+      const r = holo.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      holo.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    holo.addEventListener('mouseleave', () => {
+      holo.style.transform = '';
+    });
+
+    // Heart bursts
+    function burstHearts(e) {
+      const emojis = ['💜', '✨', '🌸', '💫'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'heart-pop';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        el.style.setProperty('--tx', (Math.random() - 0.5) * 180 + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    function heartRain() {
+      const emojis = ['💜', '💜', '✨', '💫', '🌸'];
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const el = document.createElement('span');
+          el.className = 'heart-pop';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * window.innerWidth + 'px';
+          el.style.top = (window.innerHeight - 20) + 'px';
+          el.style.setProperty('--tx', (Math.random() - 0.5) * 140 + 'px');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1300);
+        }, i * 55);
+      }
+    }
+
+    // Background particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h, dots = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      dots = Array.from({ length: 65 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        a: Math.random() * 0.6 + 0.25
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      dots.forEach(d => {
+        d.x += d.vx; d.y += d.vy;
+        if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(216, 180, 254, ${d.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
